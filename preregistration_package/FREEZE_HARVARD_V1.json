@@ -1,0 +1,51 @@
+{
+ "freeze_id": "lost-light-harvard-dual-hemisphere-v1",
+ "created_utc": "2026-12-16",
+ "blind_status": "ALL Earth-shadow plates in tier_b_main_sample.csv and tier_a_same_night_pairs.csv are 100% UNOPENED/UNSCANNED.",
+ "files": {
+  "preregistration_package/config/analysis_harvard_v1.json": {
+   "bytes": 3508,
+   "sha256": "6af9721cbb5964178dfd4bcdcd0e9ef21d176fc9b0f06e4537cda8640205585e"
+  },
+  "preregistration_package/manifests/tier_b_main_sample.csv": {
+   "bytes": 386923,
+   "sha256": "cbe9540cb13302b251faeed25f7c760bf76731f152ef23700f280d1d8428b5e5"
+  },
+  "preregistration_package/manifests/tier_a_same_night_pairs.csv": {
+   "bytes": 111395,
+   "sha256": "ee20ca1774e332fe07cc6bfb8a40c85252a1151211eb0a9b35ab263b9bac9065"
+  },
+  "preregistration_package/manifests/tuning_pairs_excluded.csv": {
+   "bytes": 961,
+   "sha256": "c806194293bf6e6bb48055213936d115f6af1f513976fbbc84fca7be73245733"
+  },
+  "preregistration_package/pilot/dasch_same_night_pilot.json": {
+   "bytes": 6435,
+   "sha256": "e17fdd5d1b4f6cdba6687b46eba6d00bf8ce5674940963d2fa4b625023b30875"
+  },
+  "preregistration_package/pilot/mc_power_b10.json": {
+   "bytes": 6458,
+   "sha256": "6234c8f1e6b263ccd7f42543c8406fb5a717d1abfc83b33a5334e237e13fb49b"
+  },
+  "scripts/full_ecliptic_census_dasch.py": {
+   "bytes": 17852,
+   "sha256": "b33ea1fe958d0110cfca73b16ec50f30045b4acca1a98174ec5645a334149484"
+  },
+  "scripts/run_dasch_same_night_pilot.py": {
+   "bytes": 19680,
+   "sha256": "09e545e71dd812ece79214e2e8938d222d5cb4bc4655289792add2907b380228"
+  },
+  "scripts/build_prereg_package_harvard.py": {
+   "bytes": 16498,
+   "sha256": "bca89467b7079aa5e6bd92cb63ca8687f9cadf92fab8f4ba8b9d410bb1a90a7f"
+  },
+  "scripts/lib_p2.py": {
+   "bytes": 37129,
+   "sha256": "96708793d6209f89f308b320f1d287e32605574e7c4cd05c0e13fde3ea56c094"
+  },
+  "scripts/outside_judge_phase2.py": {
+   "bytes": 29549,
+   "sha256": "c4d074e4e409eec1423d9b8c4e915d4055423b982592c2313f7c6c426290bd84"
+  }
+ }
+}

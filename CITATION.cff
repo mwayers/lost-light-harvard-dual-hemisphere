@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this pre-registration, sample manifest, or calibration code, please cite it as below."
+title: "Do Pre-Sputnik Optical Flashes Flip Parallax Across Hemispheres? A Calibrated, Dual-Hemisphere Earth-Shadow Test on 3,297 Harvard DASCH Plates (1893–1957)"
+type: software
+authors:
+  - family-names: Ayers
+    given-names: Matthew
+version: "1.0-prereg"
+date-released: "2026-12-16"
+license: MIT
+keywords:
+  - astronomy
+  - historical photographic plates
+  - pre-Sputnik transients
+  - Harvard DASCH
+  - Earth shadow
+  - geostationary parallax
+  - Project Lost Light
+  - preregistration

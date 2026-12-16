@@ -1,0 +1,105 @@
+{
+ "config_version": "harvard-dual-hemisphere-v1",
+ "date": "2026-12-16",
+ "sample_selection": {
+  "archive": "Harvard College Observatory Plate Stacks via DASCH DR7 / Starglass Public API",
+  "series_included": {
+   "a": "24-in (0.60m) Bruce Doublet (Boyden -29.04 S / Arequipa -16.37 S)",
+   "mf": "10-in (0.25m) Metcalf Triplet (Boyden / Arequipa)",
+   "adh": "32/36-in (0.76-0.81m) Baker-Schmidt (Boyden -29.04 S)",
+   "mc": "16-in (0.40m) Metcalf Doublet (Oak Ridge +42.51 N / Cambridge +42.38 N)"
+  },
+  "end_before_utc": "1957-10-04T00:00:00Z",
+  "min_exptime_min": 20.0,
+  "sun_alt_max_deg": -12.0,
+  "field_alt_min_deg": 10.0,
+  "galactic_lat_min_deg": 10.0,
+  "test_box_deg": 2.0,
+  "sunlit_per_shadow": 2,
+  "matching_seed": 20261216,
+  "matching_metric": "abs(d_dec)/10 + abs(d_yr)/10 + 2*chord(season) within same plate series",
+  "same_night_max_dt_min": 240.0,
+  "same_night_max_sep_deg": 2.5,
+  "excluded_tuning_plates": 24
+ },
+ "shadow_physics": {
+  "geo_radius_km": 42164.0,
+  "earth_radius_km": 6371.0,
+  "danjon_enlargement": "1 + 1/85",
+  "sun_radius_km": 695700.0,
+  "instants_per_exposure": 21,
+  "south_parallax_shift_deg": "+4.2 deg North (Boyden -29.04 S)",
+  "north_parallax_shift_deg": "-5.8 deg South (Oak Ridge +42.51 N)"
+ },
+ "detection_and_selection": {
+  "bkg_box_px": 64,
+  "smooth_sigma_px": 1.2,
+  "detect_sigma": 4.0,
+  "min_npix": 7,
+  "aperture_radius_px": 3.5,
+  "primary_z_min": 10.0,
+  "clean_z_min": 15.0,
+  "deep_z_min": 7.0,
+  "gaia_match_arcsec": 2.5,
+  "gaia_veto_arcsec": 5.0,
+  "ps1_veto_arcsec": 5.0,
+  "ps1_dmag": 2.0,
+  "asteroid_veto_arcsec": 60.0,
+  "meteor_radiant_veto_deg": 5.0,
+  "fwhm_law": "log10(FWHM) = a * log10(flux) + b fitted to isolated Gaia stars per plate",
+  "fwhm_rel_bounds": [
+   0.5,
+   1.8
+  ],
+  "axis_ratio_min": 0.35,
+  "same_night_partner_veto_z_max": 3.5,
+  "injection_model": "2-param H&D saturation curve log10(ap)=logA-log10(1+10^(0.4*(G-G0))) + 3-bin tapered empirical donor PSF (25x25)"
+ },
+ "decision_rules": {
+  "alpha_primary": 0.01,
+  "h1_claim": "Both Tier B dual-hemisphere likelihood test AND Tier A same-night vetted test reject H0 (kappa=0) one-sided at p<0.01, all null/injection checks pass (p>=0.01), and shadow/sunlit data-quality standardized differences |d|<=0.5.",
+  "h2_parallax_claim": "Topocentric GEO shadow s_topo outperforms geocentric s_geo (residualized contrast p<0.01) AND both Southern (North-shifted) and Northern (South-shifted) hemispheres show same-sign positive deficit (each one-sided p<0.05).",
+  "null_outcome": "If H1 fails to reject and all quality/injection checks pass, report calibrated 95% upper limits on glint share and physical flash rate (glints / deg^2 / hr) down to G=16.5 (10sigma) and G=17.1 (7sigma)."
+ },
+ "sample_summary": {
+  "gal_b_min_deg": 10.0,
+  "excluded_pilot_plates": 24,
+  "tier_b": {
+   "shadow_total": 1099,
+   "sunlit_total": 2198,
+   "total": 3297,
+   "shadow_by_hemi": {
+    "S": 813,
+    "N": 286
+   },
+   "shadow_by_series": {
+    "a": 211,
+    "mc": 286,
+    "mf": 602
+   },
+   "shadow_1949_57": 50,
+   "shadow_exp30m": 1070,
+   "shadow_parallax_ge50": 323,
+   "shadow_parallax_south": 224,
+   "shadow_parallax_north": 99,
+   "eff_shadow_plates": 668.3
+  },
+  "tier_a": {
+   "shadow_pairs": 273,
+   "sunlit_pairs": 546,
+   "total_pairs": 819,
+   "shadow_by_ptype": {
+    "a+a": 3,
+    "a+mf": 1,
+    "mc+mc": 44,
+    "mf+mf": 225
+   },
+   "shadow_by_hemi": {
+    "S": 229,
+    "N": 44
+   },
+   "shadow_1949_57": 16,
+   "eff_shadow_pairs": 102.9
+  }
+ }
+}
