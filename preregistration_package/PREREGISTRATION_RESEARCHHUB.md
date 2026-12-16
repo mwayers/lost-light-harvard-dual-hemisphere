@@ -1,10 +1,3 @@
-<!-- Project Lost Light ($150K RFP — Deadline Jan 15, 2027) Pre-Registration
-     Formatted to the exact six-section Lost Light ResearchHub template.
-     Every number below is directly measured from the frozen files hashed in
-     preregistration_package/FREEZE_HARVARD_V1.json
-     (SHA-256: 8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010).
-     Items in [SQUARE BRACKETS] are the GitHub / Zenodo links to paste in after Step 2 (repo release). -->
-
 # Do Pre-Sputnik Optical Flashes Flip Parallax Across Hemispheres? A Calibrated, Dual-Hemisphere Earth-Shadow Test on 3,297 Harvard DASCH Plates (1893–1957)
 
 ## 1. Abstract
@@ -15,7 +8,7 @@
 
 **(3) Timeline.** Pre-registration and SHA-256 sample freeze are submitted prior to **15 January 2027** with all Earth-shadow pixels 100% blind and unopened. Full blinded extraction runs February–April 2027; independent outside-judge verification and drand-timelocked unblinding run May–June 2027; public release of catalogs/code, arXiv preprint, and peer-reviewed journal submission complete by **August–September 2027** (within the 9-month RFP window).
 
-**(4) Data sharing.** All code, frozen manifests, SHA-256 checksums, extracted candidate catalogs, injection-recovery sensitivity maps, null checks, and independent audit outputs are released publicly under an MIT license on GitHub (https://github.com/mwayers/lost-light-harvard-dual-hemisphere) and archived on Zenodo with a permanent DOI ([ZENODO DOI]).
+**(4) Data sharing.** All code, frozen manifests, SHA-256 checksums, extracted candidate catalogs, injection-recovery sensitivity maps, null checks, and independent audit outputs are released publicly under an MIT license on GitHub (https://github.com/mwayers/lost-light-harvard-dual-hemisphere) and archived on Zenodo with a permanent DOI (https://doi.org/10.5281/zenodo.25309403).
 
 ---
 
@@ -60,7 +53,7 @@ If transients are genuine sunlight glints at geostationary altitude (`~42,164 km
 
 ### Sample Construction & Blinding
 
-From a 180-point dense ecliptic-belt census (`λ = 0°..354°` at `6°` spacing × `β = −8°, 0°, +8°`, returning 25,027 unique pre-Sputnik DASCH DR7 exposures with zero API errors), we constructed two strictly nested, SHA-256 frozen samples (`preregistration_package/FREEZE_HARVARD_V1.json`, SHA-256 `8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010`):
+From a 180-point dense ecliptic-belt census (`λ = 0°..354°` at `6°` spacing × `β = −8°, 0°, +8°`, returning 25,027 unique pre-Sputnik DASCH DR7 exposures with zero API errors), we constructed two strictly nested, SHA-256 frozen samples archived on Zenodo (https://doi.org/10.5281/zenodo.25309403) and GitHub (https://github.com/mwayers/lost-light-harvard-dual-hemisphere, tag `v1.0-prereg`; `preregistration_package/FREEZE_HARVARD_V1.json`, SHA-256 `8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010`):
 
 1. **Eligibility filters applied prior to any pixel inspection:**
    - Exposure midpoint strictly before **4 October 1957 00:00 UTC** (Sputnik 1 launch);

@@ -1,7 +1,10 @@
 # Dual-Hemisphere Pre-Sputnik Optical Transient Search (Harvard DASCH DR7)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25309403.svg)](https://doi.org/10.5281/zenodo.25309403)
+
 **Pre-registration & frozen sample package for [Project Lost Light](https://www.researchhub.com/rfp/32931/project-lost-light?view=rfp)**  
 **Principal Investigator:** Matthew Ayers (independent researcher)  
+**Zenodo Archive DOI (`v1.0-prereg`):** https://doi.org/10.5281/zenodo.25309403  
 **Pre-registration Freeze SHA-256 (`FREEZE_HARVARD_V1.json`):** `8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010`  
 **Blind Status:** All Earth-shadow main-sample plates in `tier_b_main_sample.csv` and `tier_a_same_night_pairs.csv` are **100% unopened and unanalyzed** as of freeze (`v1.0-prereg`).
 
