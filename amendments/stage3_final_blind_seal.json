@@ -1,0 +1,57 @@
+{
+  "stage": "STAGE_3B_FINAL_BLIND_CATALOG_SEAL",
+  "blinding_status": "100%_SHADOW_BLIND_ZERO_OUTCOME_LABELS_READ",
+  "created_utc": "2026-12-17T23:00:40Z",
+  "freeze_master_sha256": "8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010",
+  "skybot_plates_cached": 2930,
+  "plates_with_z10_cands": 2924,
+  "tier_b_z10": {
+    "total": 909646,
+    "veto_opt": 209828,
+    "veto_opt_pct": 23.07,
+    "veto_meteor": 15789,
+    "veto_asteroid": 8781,
+    "surviving": 678089,
+    "surviving_pct": 74.54
+  },
+  "tier_b_z15": {
+    "total": 472178,
+    "veto_opt": 116500,
+    "veto_opt_pct": 24.67,
+    "veto_meteor": 8985,
+    "veto_asteroid": 4673,
+    "surviving": 343792,
+    "surviving_pct": 72.81
+  },
+  "tier_a_same_night_vetted_z10": {
+    "total": 71662,
+    "veto_opt": 1572,
+    "veto_opt_pct": 2.19,
+    "veto_meteor": 2695,
+    "veto_asteroid": 1133,
+    "surviving": 66302,
+    "surviving_pct": 92.52
+  },
+  "tier_a_same_night_vetted_z15": {
+    "total": 30254,
+    "veto_opt": 727,
+    "veto_opt_pct": 2.4,
+    "veto_meteor": 1686,
+    "veto_asteroid": 593,
+    "surviving": 27270,
+    "surviving_pct": 90.14
+  },
+  "injection_controls_z10": {
+    "total": 134232,
+    "veto_opt_pct": 0.23,
+    "veto_meteor_pct": 3.513,
+    "veto_asteroid_pct": 1.027,
+    "surviving_all_pct": 95.27
+  },
+  "sealed_files_sha256": {
+    "outputs/stage3_final_blind_tier_b_z10.parquet": "7850b3057fc78b6568061af70da19e8a64bc00b0b8c4f42ce6343daddad1135c",
+    "outputs/stage3_final_blind_tier_a_z10.parquet": "d8154475c27f16fdf125c0313f1f34d1a7747a19deaa4b67da84f16fa5071086",
+    "outputs/stage3_final_blind_injections_z10.parquet": "5f7769c6aa43ad5673fb4c303979e249e80701ac561fc3854b37f377f887858f"
+  },
+  "elapsed_sec": 4.6
+}

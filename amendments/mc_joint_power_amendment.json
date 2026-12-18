@@ -1,0 +1,69 @@
+{
+  "conservative_equal_kappa": {
+    "kappa_00pct": {
+      "kappa_B": 0.0,
+      "kappa_A_eff": 0.0,
+      "P_TierB_H1": 0.008,
+      "P_TierA_H1": 0.054,
+      "P_Joint_H1_TierB_and_TierA": 0.002,
+      "P_H2_pooled": 0.007,
+      "P_H2_pooled_and_both_hemi": 0.002,
+      "P_ALL_FOUR_GATES_JOINT": 0.001
+    },
+    "kappa_05pct": {
+      "kappa_B": 0.05,
+      "kappa_A_eff": 0.05,
+      "P_TierB_H1": 1.0,
+      "P_TierA_H1": 0.519,
+      "P_Joint_H1_TierB_and_TierA": 0.519,
+      "P_H2_pooled": 0.998,
+      "P_H2_pooled_and_both_hemi": 0.878,
+      "P_ALL_FOUR_GATES_JOINT": 0.454
+    },
+    "kappa_10pct": {
+      "kappa_B": 0.1,
+      "kappa_A_eff": 0.1,
+      "P_TierB_H1": 1.0,
+      "P_TierA_H1": 0.956,
+      "P_Joint_H1_TierB_and_TierA": 0.956,
+      "P_H2_pooled": 1.0,
+      "P_H2_pooled_and_both_hemi": 1.0,
+      "P_ALL_FOUR_GATES_JOINT": 0.956
+    }
+  },
+  "realistic_vetted_amplification": {
+    "kappa_00pct": {
+      "kappa_B": 0.0,
+      "kappa_A_eff": 0.0,
+      "P_TierB_H1": 0.011,
+      "P_TierA_H1": 0.069,
+      "P_Joint_H1_TierB_and_TierA": 0.0,
+      "P_H2_pooled": 0.008,
+      "P_H2_pooled_and_both_hemi": 0.001,
+      "P_ALL_FOUR_GATES_JOINT": 0.0
+    },
+    "kappa_05pct": {
+      "kappa_B": 0.05,
+      "kappa_A_eff": 0.1432,
+      "P_TierB_H1": 1.0,
+      "P_TierA_H1": 1.0,
+      "P_Joint_H1_TierB_and_TierA": 1.0,
+      "P_H2_pooled": 0.998,
+      "P_H2_pooled_and_both_hemi": 0.883,
+      "P_ALL_FOUR_GATES_JOINT": 0.883
+    },
+    "kappa_10pct": {
+      "kappa_B": 0.1,
+      "kappa_A_eff": 0.2608,
+      "P_TierB_H1": 1.0,
+      "P_TierA_H1": 1.0,
+      "P_Joint_H1_TierB_and_TierA": 1.0,
+      "P_H2_pooled": 1.0,
+      "P_H2_pooled_and_both_hemi": 1.0,
+      "P_ALL_FOUR_GATES_JOINT": 1.0
+    }
+  },
+  "n_trials": 1000,
+  "overlap_plates_in_both_tiers": 622,
+  "elapsed_sec": 7.45
+}

@@ -1,0 +1,237 @@
+{
+  "blinding_status": "100%_SHADOW_BLIND",
+  "freeze_files_verified": "11/11",
+  "freeze_master_sha256": "8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010",
+  "n_audited": 12,
+  "all_pass": true,
+  "plates": [
+    {
+      "plate_id": "a00147",
+      "ser": "a",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        1004,
+        594,
+        408
+      ],
+      "judge_c7_10_15": [
+        1004,
+        594,
+        408
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.874,
+      "prim_med_res": 0.874,
+      "pass": true
+    },
+    {
+      "plate_id": "a00185",
+      "ser": "a",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        869,
+        397,
+        106
+      ],
+      "judge_c7_10_15": [
+        869,
+        397,
+        106
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.549,
+      "prim_med_res": 0.549,
+      "pass": true
+    },
+    {
+      "plate_id": "a00191",
+      "ser": "a",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        1222,
+        528,
+        210
+      ],
+      "judge_c7_10_15": [
+        1222,
+        528,
+        210
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.519,
+      "prim_med_res": 0.519,
+      "pass": true
+    },
+    {
+      "plate_id": "a00196",
+      "ser": "a",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        246,
+        111,
+        34
+      ],
+      "judge_c7_10_15": [
+        246,
+        111,
+        34
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.387,
+      "prim_med_res": 0.387,
+      "pass": true
+    },
+    {
+      "plate_id": "mf00266",
+      "ser": "mf",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        709,
+        506,
+        334
+      ],
+      "judge_c7_10_15": [
+        709,
+        506,
+        334
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.631,
+      "prim_med_res": 0.631,
+      "pass": true
+    },
+    {
+      "plate_id": "mf00343",
+      "ser": "mf",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        21,
+        12,
+        6
+      ],
+      "judge_c7_10_15": [
+        21,
+        12,
+        6
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.981,
+      "prim_med_res": 0.981,
+      "pass": true
+    },
+    {
+      "plate_id": "mf00344",
+      "ser": "mf",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        14,
+        12,
+        4
+      ],
+      "judge_c7_10_15": [
+        14,
+        12,
+        4
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.807,
+      "prim_med_res": 0.807,
+      "pass": true
+    },
+    {
+      "plate_id": "mf00345",
+      "ser": "mf",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        10,
+        8,
+        5
+      ],
+      "judge_c7_10_15": [
+        10,
+        8,
+        5
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.955,
+      "prim_med_res": 0.955,
+      "pass": true
+    },
+    {
+      "plate_id": "mc00061",
+      "ser": "mc",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        792,
+        547,
+        383
+      ],
+      "judge_c7_10_15": [
+        792,
+        547,
+        383
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 1.32,
+      "prim_med_res": 1.321,
+      "pass": true
+    },
+    {
+      "plate_id": "mc00101",
+      "ser": "mc",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        2482,
+        1721,
+        1118
+      ],
+      "judge_c7_10_15": [
+        2482,
+        1721,
+        1118
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.89,
+      "prim_med_res": 0.89,
+      "pass": true
+    },
+    {
+      "plate_id": "mc00105",
+      "ser": "mc",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        156,
+        79,
+        39
+      ],
+      "judge_c7_10_15": [
+        156,
+        79,
+        39
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.796,
+      "prim_med_res": 0.796,
+      "pass": true
+    },
+    {
+      "plate_id": "mc00255",
+      "ser": "mc",
+      "sha_ok": true,
+      "prim_c7_10_15": [
+        626,
+        444,
+        310
+      ],
+      "judge_c7_10_15": [
+        626,
+        444,
+        310
+      ],
+      "delta_c10": 0,
+      "judge_med_res": 0.473,
+      "prim_med_res": 0.473,
+      "pass": true
+    }
+  ]
+}

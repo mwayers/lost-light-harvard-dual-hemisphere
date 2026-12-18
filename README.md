@@ -4,9 +4,11 @@
 
 **Pre-registration & frozen sample package for [Project Lost Light](https://www.researchhub.com/rfp/32931/project-lost-light?view=rfp)**  
 **Principal Investigator:** Matthew Ayers (independent researcher)  
+**ResearchHub Pre-Registration (#34073):** https://www.researchhub.com/proposal/34073/do-pre-sputnik-optical-flashes-flip-parallax-across-hemispheres-a-calibrated-dual-hemisphere-earth-shadow-test-on-3297-harvard-dasch-plates-18931957  
 **Zenodo Archive DOI (`v1.0-prereg`):** https://doi.org/10.5281/zenodo.25309403  
 **Pre-registration Freeze SHA-256 (`FREEZE_HARVARD_V1.json`):** `8224a2ef5f851418ca8742897c61105805698d1165e484d262674961d353c010`  
-**Blind Status:** All Earth-shadow main-sample plates in `tier_b_main_sample.csv` and `tier_a_same_night_pairs.csv` are **100% unopened and unanalyzed** as of freeze (`v1.0-prereg`).
+**Blind Status (`v1.1-blind-seal`):** Full Stage 3A+3B blinded extraction (`3,635` unique plates, `2,930` OK, `0` download errors, `12/12` standalone Outside Judge PASS) and secondary vetting (Gaia DR3, Pan-STARRS DR2, SkyMapper DR4, IMCCE SkyBoT, IMO meteor radiants) are **complete and SHA-256 sealed**, while **all Earth-shadow labels remain 100% blind/unopened** pending post-January 15, 2027 unblinding.  
+**Conflict of Interest:** None declared (independent researcher; no affiliation with VASCO, Palomar, Athanatos Foundation, ResearchHub, or Lost Light RFP organizers/judges).
 
 ---
 
@@ -38,7 +40,12 @@ This pre-registered study tests whether single-epoch point-source transients on 
 - [`preregistration_package/manifests/tier_a_same_night_pairs.csv`](preregistration_package/manifests/tier_a_same_night_pairs.csv) — Frozen 819-pair Tier A same-night sample
 - [`preregistration_package/manifests/tuning_pairs_excluded.csv`](preregistration_package/manifests/tuning_pairs_excluded.csv) — 24 excluded pilot/tuning plates
 - [`preregistration_package/pilot/`](preregistration_package/pilot/) — Sunlit pilot calibration (`dasch_same_night_pilot.json`) and 2,000-trial MC power (`mc_power_b10.json`)
-- [`scripts/`](scripts/) — Pure NumPy/SciPy measurement, census, pilot calibration, package builder, standalone outside-judge, and freeze verifier
+- [`amendments/V1_1_BLIND_AMENDMENT.md`](amendments/V1_1_BLIND_AMENDMENT.md) — Pre-unblinding `v1.1` blind amendment & point-by-point response to ResearchHub AI Review and peer reviewer S. Choudhury
+- [`amendments/stage3_final_blind_seal.json`](amendments/stage3_final_blind_seal.json) — Locked Stage 3B blinded transient catalog SHA-256 checksums (`7850b305…`, `d8154475…`, `5f7769c6…`)
+- [`amendments/outside_judge_harvard_blind_full.json`](amendments/outside_judge_harvard_blind_full.json) — Independent 12/12 zero-shared-import Outside Judge parity report (`Δ = 0`, 12/12 raw S3 FITS SHA-256 match)
+- [`amendments/mc_joint_power_amendment.json`](amendments/mc_joint_power_amendment.json) — Shared-plate joint 4-gate Monte Carlo power accounting for `Tier A ⊂ Tier B` overlap
+- [`amendments/stage4_DRYRUN_PERMUTED_BLIND.json`](amendments/stage4_DRYRUN_PERMUTED_BLIND.json) — Stage 4 dry-run verification strictly on within-series permuted dummy labels
+- [`scripts/`](scripts/) — Complete deterministic Stage 1–4 pipeline (pure NumPy/SciPy/Astropy; `stage4_unblind_analysis.py` defaults strictly to `--mode dry-run-permuted`)
 
 ---
 
