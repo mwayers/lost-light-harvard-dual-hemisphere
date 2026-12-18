@@ -1,0 +1,89 @@
+{
+  "mode": "dry-run-permuted",
+  "freeze_verified": "11/11",
+  "seal_verified": "3/3",
+  "all_pass": true,
+  "checks": [
+    {
+      "metric": "max_abs_d",
+      "judge": 0.054,
+      "primary": 0.054,
+      "delta": 0.0,
+      "tol": 0.002,
+      "pass": true
+    },
+    {
+      "metric": "H1_TB10_kappa",
+      "judge": -0.08794,
+      "primary": -0.08794,
+      "delta": 0.0,
+      "tol": 0.002,
+      "pass": true
+    },
+    {
+      "metric": "H1_TB10_Z",
+      "judge": -1.323,
+      "primary": -1.323,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H1_TB15_Z",
+      "judge": -1.738,
+      "primary": -1.738,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H1_TA10_Z",
+      "judge": 0.489,
+      "primary": 0.489,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H1_TA15_Z",
+      "judge": 0.643,
+      "primary": 0.643,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H2_pool_Z",
+      "judge": -1.044,
+      "primary": -1.044,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H2_south_Z",
+      "judge": 1.273,
+      "primary": 1.273,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H2_north_Z",
+      "judge": -3.093,
+      "primary": -3.093,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    },
+    {
+      "metric": "H2_tierA_Z",
+      "judge": 0.695,
+      "primary": 0.695,
+      "delta": 0.0,
+      "tol": 0.05,
+      "pass": true
+    }
+  ],
+  "elapsed_sec": 3.52
+}

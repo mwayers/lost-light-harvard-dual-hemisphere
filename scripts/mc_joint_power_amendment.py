@@ -108,35 +108,53 @@ def main():
     z05 = norm.ppf(0.95)   # 1.6449 (p < 0.05 one-sided)
 
     out = {}
+    # Evaluate:
+    #  1) Global null (kappa_S=0, kappa_N=0) -> also record UL95 spread (median, p10, p90)
+    #  2) Single-hemisphere nulls (South signal / North null; North signal / South null) -> verify Type I error <= 0.05!
+    #  3) Nominated dual-hemisphere signal levels (5% and 10%)
+    scenarios = [
+        ("global_null_00pct", 0.0, 0.0),
+        ("south_only_05pct_north_null", 0.05, 0.0),
+        ("north_only_05pct_south_null", 0.0, 0.05),
+        ("south_only_10pct_north_null", 0.10, 0.0),
+        ("north_only_10pct_south_null", 0.0, 0.10),
+        ("both_hemi_05pct", 0.05, 0.05),
+        ("both_hemi_10pct", 0.10, 0.10),
+    ]
+    hemi_all = np.array([plates[p]["hemi"] for p in pids])
+    is_S_all = hemi_all == "S"
+    is_N_all = hemi_all == "N"
+
     for model_name, amplify_tier_a in [("conservative_equal_kappa", False), ("realistic_vetted_amplification", True)]:
         res_model = {}
-        for k_true in (0.0, 0.05, 0.10):
-            k_A = (k_true / (k_true + (1.0 - k_true) * 0.315)) if (amplify_tier_a and k_true > 0) else k_true
-            # Decompose each plate's count into:
-            #   y_vetted (survives same-night vetting: mu = 20 * (1 - k_A * s_topo))
-            #   y_persist (removed by same-night vetting: mu = 40 * (1 - k_p * s_topo)) such that y_B = y_vetted + y_persist has mean 60*(1 - k_true*s_topo)!
+        for sc_name, kS, kN in scenarios:
+            k_true_vec = np.where(is_S_all, kS, kN)
+            if amplify_tier_a:
+                k_A_vec = np.where(k_true_vec > 0.0, k_true_vec / (k_true_vec + (1.0 - k_true_vec) * 0.315), 0.0)
+            else:
+                k_A_vec = k_true_vec
             p_tb_h1 = p_ta_h1 = p_joint_h1 = p_h2_pool = p_h2_both_hemi = p_all_gates = 0
-            # NB dispersion parameter r = mu / (phi - 1)
+            p_h2_S = p_h2_N = 0
+            ul95_list = []
             for _ in range(n_trials):
-                lam_vet = np.maximum(mu_A_side * (1.0 - k_A * s_topo_all), 1e-4)
-                lam_tot = np.maximum(mu_B * (1.0 - k_true * s_topo_all), 1e-4)
+                lam_vet = np.maximum(mu_A_side * (1.0 - k_A_vec * s_topo_all), 1e-4)
+                lam_tot = np.maximum(mu_B * (1.0 - k_true_vec * s_topo_all), 1e-4)
                 lam_per = np.maximum(lam_tot - lam_vet, 1e-4)
-                # Draw shared vetted counts + independent persistent counts per unique plate
                 r_v = lam_vet / (phi - 1.0)
                 y_vet = rng.negative_binomial(r_v, r_v / (r_v + lam_vet))
                 r_p = lam_per / (phi - 1.0)
                 y_per = rng.negative_binomial(r_p, r_p / (r_p + lam_per))
                 y_tot = y_vet + y_per
 
-                # Tier B H1 (uses y_tot on tb_idx)
                 yB = y_tot[tb_idx]
-                _, zB = fit_kappa_z(yB, tb_s_topo, mu_B, phi)
-                # Tier A H1 (uses y_vet[a] + y_vet[b], explicitly sharing the exact y_vet draws with Tier B!)
+                khB, zB = fit_kappa_z(yB, tb_s_topo, mu_B, phi)
+                if kS == 0.0 and kN == 0.0:
+                    # Approximate one-sided 95% UL = max(0, khB) + 1.6449 * se_B
+                    se_B = abs(khB / zB) if abs(zB) > 0.2 else (math.sqrt(phi / max(mu_B * float(np.sum(tb_s_topo ** 2)), 1.0)))
+                    ul95_list.append(max(0.0, khB) + 1.64485 * se_B)
                 yA = y_vet[ta_a_idx] + y_vet[ta_b_idx]
                 _, zA = fit_kappa_z(yA, ta_s_topo, 2.0 * mu_A_side, phi)
-                # Pooled H2 parallax contrast (s_topo beats s_geo on Tier B)
                 zH2 = fit_h2_contrast_z(yB, tb_s_topo, tb_s_geo, mu_B, phi)
-                # Separate South & North H1/H2 directional checks
                 mS = tb_hemi == "S"; mN = tb_hemi == "N"
                 zH2_S = fit_h2_contrast_z(yB[mS], tb_s_topo[mS], tb_s_geo[mS], mu_B, phi)
                 zH2_N = fit_h2_contrast_z(yB[mN], tb_s_topo[mN], tb_s_geo[mN], mu_B, phi)
@@ -144,23 +162,34 @@ def main():
                 ok_B = zB >= z01
                 ok_A = zA >= z01
                 ok_H2 = zH2 >= z01
-                ok_hemi = (zH2_S >= z05) and (zH2_N >= z05)
+                ok_S = zH2_S >= z05
+                ok_N = zH2_N >= z05
+                ok_hemi = ok_S and ok_N
                 p_tb_h1 += int(ok_B)
                 p_ta_h1 += int(ok_A)
                 p_joint_h1 += int(ok_B and ok_A)
                 p_h2_pool += int(ok_H2)
+                p_h2_S += int(ok_S)
+                p_h2_N += int(ok_N)
                 p_h2_both_hemi += int(ok_H2 and ok_hemi)
                 p_all_gates += int(ok_B and ok_A and ok_H2 and ok_hemi)
 
-            res_model[f"kappa_{int(k_true*100):02d}pct"] = {
-                "kappa_B": k_true, "kappa_A_eff": round(k_A, 4),
+            entry = {
+                "kappa_S": kS, "kappa_N": kN,
                 "P_TierB_H1": round(p_tb_h1 / n_trials, 4),
                 "P_TierA_H1": round(p_ta_h1 / n_trials, 4),
                 "P_Joint_H1_TierB_and_TierA": round(p_joint_h1 / n_trials, 4),
                 "P_H2_pooled": round(p_h2_pool / n_trials, 4),
+                "P_H2_South_p05": round(p_h2_S / n_trials, 4),
+                "P_H2_North_p05": round(p_h2_N / n_trials, 4),
                 "P_H2_pooled_and_both_hemi": round(p_h2_both_hemi / n_trials, 4),
                 "P_ALL_FOUR_GATES_JOINT": round(p_all_gates / n_trials, 4),
             }
+            if ul95_list:
+                arr_u = np.array(ul95_list)
+                entry["null_ul95_kappa_median"] = round(float(np.median(arr_u)), 5)
+                entry["null_ul95_kappa_p10_p90"] = [round(float(np.quantile(arr_u, 0.10)), 5), round(float(np.quantile(arr_u, 0.90)), 5)]
+            res_model[sc_name] = entry
         out[model_name] = res_model
 
     out["n_trials"] = n_trials

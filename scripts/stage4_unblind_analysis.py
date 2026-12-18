@@ -346,21 +346,260 @@ def within_plate_shadow_edge_test(df_cands, df_injs, df_plates, permute=False, r
     }
 
 
-def poss1_depth_mapping(ul95_kappa, mean_rate_per_deg2_hr, median_g50=16.5):
+def within_plate_sunlit_placebo_test(df_cands, df_injs, tb_orig, seed=20261319):
+    """100% SHADOW-BLIND empirical spatial-bias placebo on STRICTLY SUNLIT plates (orig role=='sunlit', s_edge_max==0).
+    Projects the exact relative bisection geometry (ra/dec offset of Earth's shadow edge inside the 2x2 deg plate)
+    from each real bisected shadow plate onto its 2 closest series/declination-matched SUNLIT-ONLY plates.
+    Because ZERO shadow plates are touched, this test is real and strictly shadow-blind even before unblinding,
+    directly calibrating any within-plate gradient/edge-artifact bias and SE."""
+    rng_p = np.random.default_rng(seed)
+    c_surv = df_cands[df_cands["pass_all_vetoes"] == True]
+    i_surv = df_injs[df_injs["pass_all_vetoes"] == True]
+    c_grp = {pid: g for pid, g in c_surv.groupby("plate_id", sort=False)}
+    i_grp = {pid: g for pid, g in i_surv.groupby("plate_id", sort=False)}
+
+    edge_templates = tb_orig[tb_orig["s_edge_max"] > 0.05].copy()
+    sunlit_pool = tb_orig[(tb_orig["role"] == "sunlit") & (tb_orig["s_edge_max"] == 0.0)].copy()
+
+    used_sunlit = set()
+    obs_in_sum = 0.0
+    exp_in_sum = 0.0
+    var_sum = 0.0
+    n_used = 0
+    tot_cands = 0
+    tot_injs = 0
+    per_plate_ratios = []
+
+    for r in edge_templates.itertuples():
+        # Match 2 unused sunlit-only plates in the same series & closest declination
+        cand_su = sunlit_pool[(sunlit_pool["ser"] == r.ser) & (~sunlit_pool["plate_id"].isin(used_sunlit))]
+        if len(cand_su) == 0:
+            continue
+        order = np.argsort(np.abs(cand_su["dec"].to_numpy() - r.dec))
+        picks = cand_su.iloc[order[:2]]
+        jd_mid = jd_from_iso(r.expdate)
+        half_d = 0.5 * (float(r.exptime_min) / 1440.0)
+        jd_arr = np.linspace(jd_mid - half_d, jd_mid + half_d, 7)
+        if r.ser in ("a", "mf", "adh"):
+            lat, lon = (-16.373, -71.537) if r.yr < 1927.5 else (-29.0389, 26.4056)
+        else:
+            lat, lon = (42.5053, -71.5583)
+
+        for su in picks.itertuples():
+            pid = su.plate_id
+            if pid not in c_grp or pid not in i_grp:
+                continue
+            cg = c_grp[pid]
+            ig = i_grp[pid]
+            if len(cg) < 2 or len(ig) < 5:
+                continue
+            # Shift sunlit plate's candidate/injection sky offsets (dRA*cos(dec), dDec) onto template plate's center
+            cos_su = max(math.cos(math.radians(su.dec)), 0.1)
+            cos_tm = max(math.cos(math.radians(r.dec)), 0.1)
+            c_ra_map = r.ra + (cg["ra"].to_numpy() - su.ra) * (cos_su / cos_tm)
+            c_dec_map = np.clip(r.dec + (cg["dec"].to_numpy() - su.dec), -89.9, 89.9)
+            i_ra_map = r.ra + (ig["ra"].to_numpy() - su.ra) * (cos_su / cos_tm)
+            i_dec_map = np.clip(r.dec + (ig["dec"].to_numpy() - su.dec), -89.9, 89.9)
+
+            c_sh = in_earth_shadow_at_alt(c_ra_map, c_dec_map, jd_arr, lat, lon, 35786.0)
+            i_sh = in_earth_shadow_at_alt(i_ra_map, i_dec_map, jd_arr, lat, lon, 35786.0)
+            p_in = float(np.mean(i_sh))
+            if p_in <= 0.02 or p_in >= 0.98:
+                continue
+            used_sunlit.add(pid)
+            nc = len(c_sh)
+            ni = len(i_sh)
+            obs_i = float(np.sum(c_sh))
+            exp_i = nc * p_in
+            obs_in_sum += obs_i
+            exp_in_sum += exp_i
+            var_sum += nc * p_in * (1.0 - p_in) * (1.0 + nc / max(ni, 1.0))
+            per_plate_ratios.append((exp_i - obs_i) / max(exp_i, 1e-6))
+            n_used += 1
+            tot_cands += nc
+            tot_injs += ni
+
+    se_counts = math.sqrt(max(var_sum, 1e-9))
+    z = (exp_in_sum - obs_in_sum) / se_counts
+    frac_bias = (exp_in_sum - obs_in_sum) / max(exp_in_sum, 1e-9)
+    frac_se = se_counts / max(exp_in_sum, 1e-9)
+    return {
+        "strictly_shadow_blind_real_sunlit_plates": True,
+        "n_sunlit_placebo_plates_used": n_used,
+        "total_placebo_cands": tot_cands,
+        "total_placebo_inj_controls": tot_injs,
+        "obs_artificial_shadow_sum": round(obs_in_sum, 2),
+        "exp_from_inj_controls": round(exp_in_sum, 2),
+        "obs_over_exp_ratio": round(obs_in_sum / max(exp_in_sum, 1e-9), 4),
+        "apparent_deficit_bias": round(frac_bias, 4),
+        "se_apparent_deficit": round(frac_se, 4),
+        "z_sunlit_placebo": round(z, 3),
+        "p_two_sided": float(f"{2.0 * (1.0 - norm.cdf(abs(z))):.4g}"),
+    }
+
+
+def parallax_geometry_examples(tb_orig):
+    """Pure geometric worked examples (zero candidate counts) of topocentric vs. geocentric shadow
+    across Boyden (-29.0 S), Arequipa (-16.4 S), and Oak Ridge (+42.5 N) over 20k..50k km."""
+    sites = [
+        ("Boyden_South", (tb_orig["hemi"] == "S") & (tb_orig["yr"] >= 1927.5)),
+        ("Arequipa_South", (tb_orig["hemi"] == "S") & (tb_orig["yr"] < 1927.5)),
+        ("OakRidge_North", tb_orig["hemi"] == "N"),
+    ]
+    examples = {}
+    for label, mask in sites:
+        sub = tb_orig[mask & (tb_orig["s_topo"] >= 0.4)].copy()
+        if len(sub) == 0:
+            sub = tb_orig[mask & (tb_orig["s_topo"] > 0.05)].copy()
+        if len(sub) == 0:
+            continue
+        # Pick the plate with largest |s_topo - s_geo| to illustrate parallax discrimination
+        sub["diff"] = (sub["s_topo"] - sub["s_geo"]).abs()
+        row = sub.sort_values("diff", ascending=False).iloc[0]
+        jd_mid = jd_from_iso(row["expdate"])
+        half_d = 0.5 * (float(row["exptime_min"]) / 1440.0)
+        jd_arr = np.linspace(jd_mid - half_d, jd_mid + half_d, 11)
+        if row["ser"] in ("a", "mf", "adh"):
+            lat, lon = (-16.373, -71.537) if row["yr"] < 1927.5 else (-29.0389, 26.4056)
+        else:
+            lat, lon = (42.5053, -71.5583)
+        # Compute exact angular parallax shift between anti-solar geocentric axis and topocentric GEO shadow center at mid-exposure
+        s_sun = sun_unit_vec(jd_mid)
+        r_obs = obs_ecef_to_eci(jd_mid, lat, lon)
+        # Geocentric GEO shadow center = -R_GEO * s_sun; vector from obs to shadow center = -R_GEO * s_sun - r_obs
+        R_geo = R_EARTH_KM + 35786.0
+        v_geo = -s_sun
+        v_topo = -R_geo * s_sun - r_obs
+        v_topo = v_topo / np.linalg.norm(v_topo)
+        ddec_deg = math.degrees(math.asin(np.clip(v_topo[2], -1.0, 1.0)) - math.asin(np.clip(v_geo[2], -1.0, 1.0)))
+        ang_deg = math.degrees(math.acos(np.clip(float(np.dot(v_topo, v_geo)), -1.0, 1.0)))
+        alt_profile = {}
+        for akm in ALTITUDES_KM:
+            alt_profile[f"alt_{int(akm)}km"] = round(
+                float(in_earth_shadow_at_alt(row["ra"], row["dec"], jd_arr, lat, lon, akm, geocentric=False)), 4
+            )
+        examples[label] = {
+            "plate_id": str(row["plate_id"]),
+            "ser": str(row["ser"]),
+            "yr": round(float(row["yr"]), 2),
+            "expdate": str(row["expdate"]),
+            "site_lat_deg": lat,
+            "ra_deg": round(float(row["ra"]), 3),
+            "dec_deg": round(float(row["dec"]), 3),
+            "s_topo_geo_manifest": round(float(row["s_topo"]), 4),
+            "s_geo_manifest": round(float(row["s_geo"]), 4),
+            "geo_parallax_ddec_deg": round(ddec_deg, 2),
+            "geo_parallax_total_deg": round(ang_deg, 2),
+            "s_topo_by_altitude": alt_profile,
+        }
+    return examples
+
+
+def blind_era_boundary_and_series_diagnostics(tb_orig):
+    """100% SHADOW-BLIND diagnostics on plate metadata, synthetic injection sensitivity,
+    and unsplit full-size plate candidate distributions (ZERO shadow vs. sunlit count splits!)."""
+    # 1. 1949-1957 POSS-I overlap era (plate metadata & injection metrics only)
+    era = tb_orig[(tb_orig["yr"] >= 1949.0) & (tb_orig["yr"] <= 1957.76)]
+    era_sh = era[era["role"] == "shadow"]
+    era_su = era[era["role"] == "sunlit"]
+    era_diag = {
+        "n_ok_total_1949_1957": int(len(era)),
+        "n_ok_shadow_manifest": int(len(era_sh)),
+        "n_ok_sunlit_manifest": int(len(era_su)),
+        "shadow_exptime_min_median": round(float(era_sh["exptime_min"].median()), 1) if len(era_sh) else None,
+        "shadow_exptime_min_iqr": [round(float(era_sh["exptime_min"].quantile(0.25)), 1), round(float(era_sh["exptime_min"].quantile(0.75)), 1)] if len(era_sh) else None,
+        "shadow_total_exp_hours": round(float(era_sh["exptime_min"].sum() / 60.0), 2),
+        "shadow_effective_deg2_hr": round(float((era_sh["eff_offset"] * era_sh["exptime_min"] / 60.0).sum()), 2),
+        "shadow_median_G0": round(float(era_sh["G0"].median()), 3) if len(era_sh) else None,
+        "shadow_median_rec10_12_16": round(float(era_sh["rec10_12_16"].median()), 4) if len(era_sh) else None,
+        "sunlit_median_G0": round(float(era_su["G0"].median()), 3) if len(era_su) else None,
+        "sunlit_median_rec10_12_16": round(float(era_su["rec10_12_16"].median()), 4) if len(era_su) else None,
+    }
+
+    # 2. dec = -30 deg Pan-STARRS DR2 / SkyMapper DR4 boundary balance (metadata & injection controls only)
+    north_cat = tb_orig[tb_orig["dec"] > -30.0]
+    south_cat = tb_orig[tb_orig["dec"] <= -30.0]
+    straddle = tb_orig[(tb_orig["dec"] >= -33.0) & (tb_orig["dec"] <= -27.0)]
+    boundary_diag = {
+        "ps1_north_of_minus30": {
+            "n_plates": int(len(north_cat)),
+            "median_area_deg2": round(float(north_cat["area_deg2"].median()), 3),
+            "median_G0": round(float(north_cat["G0"].median()), 3),
+            "median_rec10_12_16": round(float(north_cat["rec10_12_16"].median()), 4),
+            "median_inj_vet_surv": round(float(north_cat["inj_vet_surv"].median()), 4),
+        },
+        "skymapper_south_of_minus30": {
+            "n_plates": int(len(south_cat)),
+            "median_area_deg2": round(float(south_cat["area_deg2"].median()), 3),
+            "median_G0": round(float(south_cat["G0"].median()), 3),
+            "median_rec10_12_16": round(float(south_cat["rec10_12_16"].median()), 4),
+            "median_inj_vet_surv": round(float(south_cat["inj_vet_surv"].median()), 4),
+        },
+        "within_3deg_of_minus30_boundary": {
+            "n_plates": int(len(straddle)),
+            "frac_of_tier_b": round(float(len(straddle) / max(len(tb_orig), 1)), 4),
+        },
+    }
+
+    # 3. Full-size plate empirical vetted candidate counts per series (UNSPLIT by shadow — 100% blind!)
+    per_series = {}
+    for ser_v, g in tb_orig.groupby("ser"):
+        y10 = g["n_vet10"].to_numpy(float)
+        y15 = g["n_vet15"].to_numpy(float)
+        mu10 = float(np.mean(y10))
+        var10 = float(np.var(y10, ddof=1)) if len(y10) > 1 else mu10
+        per_series[str(ser_v)] = {
+            "n_plates": int(len(g)),
+            "z10_median": round(float(np.median(y10)), 1),
+            "z10_mean": round(mu10, 1),
+            "z10_p90": round(float(np.quantile(y10, 0.90)), 1),
+            "z10_max": int(np.max(y10)),
+            "z15_median": round(float(np.median(y15)), 1),
+            "z15_mean": round(float(np.mean(y15)), 1),
+            "empirical_nb2_r_mom": round(float((mu10 * mu10) / max(var10 - mu10, 1e-6)), 4),
+            "median_area_deg2": round(float(g["area_deg2"].median()), 3),
+            "median_G0": round(float(g["G0"].median()), 3),
+        }
+    return {"era_1949_1957": era_diag, "dec_minus30_catalog_boundary": boundary_diag, "full_plate_unsplit_by_series": per_series}
+
+
+def poss1_depth_mapping(ul95_kappa, mean_rate_per_deg2_hr, total_eff_deg2_hr, median_g50=16.5, median_exptime_min=45.0):
     """Map calibrated physical glint-rate 95% UL (glints / deg^2 / hr) onto equivalent POSS-I
-    steady-star magnitude thresholds under reciprocity-failure brackets Delta m_rec in {0.0, 0.5, 1.0, 2.0}."""
+    steady-star magnitude thresholds and physical optical fluence (J/m^2 and erg/cm^2)
+    under reciprocity-failure brackets Delta m_rec in {0.0, 0.5, 1.0, 2.0}.
+    Explicit parameterization: kappa = f_glint * eta_shadow (eta_shadow = 1 for complete umbral extinction;
+    for partial suppression eta_shadow < 1, f_glint_UL95 = ul95_kappa / eta_shadow)."""
     phys_ul_rate = ul95_kappa * mean_rate_per_deg2_hr
+    # Gaia DR3 G-band zero-point integrated flux: F_0(G=0) ~ 1.01e-8 W/m^2 (f_lambda ~ 2.50e-11 W/m^2/nm * W_eff ~ 405 nm)
+    F0_W_M2 = 1.01e-8
+    t_exp_s = median_exptime_min * 60.0
+    irrad_steady_g50 = F0_W_M2 * (10.0 ** (-0.4 * median_g50))  # W/m^2
+    fluence_steady_j_m2 = irrad_steady_g50 * t_exp_s            # J/m^2 over median exposure
     rows = []
     for dm_rec in (0.0, 0.5, 1.0, 2.0):
-        # A brief flash with reciprocity advantage dm_rec reaches fainter steady-star equivalent fluence!
+        # Brief flash with reciprocity advantage dm_rec reaches fainter steady-star equivalent fluence by 10^(-0.4*dm_rec)
         equiv_possi_mag = round(median_g50 + dm_rec, 2)
+        fl_j_m2 = fluence_steady_j_m2 * (10.0 ** (-0.4 * dm_rec))
+        fl_erg_cm2 = fl_j_m2 * 1e3  # 1 J/m^2 = 1e3 erg/cm^2
+        # Instantaneous magnitude of a 1-second flash delivering that same fluence
+        g_1s_equiv = round(median_g50 + dm_rec - 2.5 * math.log10(t_exp_s), 2)
         rows.append({
             "reciprocity_bracket_mag": dm_rec,
             "harvard_10sigma_G50": median_g50,
             "equivalent_steady_mag": equiv_possi_mag,
-            "ul95_glints_per_deg2_hr": round(phys_ul_rate, 4),
+            "ul95_glints_per_deg2_hr_eta1": round(phys_ul_rate, 4),
+            "min_flash_fluence_J_m2": float(f"{fl_j_m2:.3e}"),
+            "min_flash_fluence_erg_cm2": float(f"{fl_erg_cm2:.3e}"),
+            "equiv_1s_flash_G_mag": g_1s_equiv,
         })
-    return rows
+    return {
+        "parameterization": "kappa = f_glint * eta_shadow (eta_shadow=1.0 for complete umbral extinction; partial suppression scales f_glint_UL95 = kappa_UL95 / eta_shadow)",
+        "ul95_kappa_shadow_modulated": round(ul95_kappa, 5),
+        "mean_vetted_rate_per_deg2_hr": round(mean_rate_per_deg2_hr, 4),
+        "total_effective_deg2_hr": round(total_eff_deg2_hr, 1),
+        "median_exposure_min": median_exptime_min,
+        "reciprocity_brackets": rows,
+    }
 
 
 def main():
@@ -415,6 +654,9 @@ def main():
     tb["eff_offset"] = np.maximum(tb["area_deg2"] * np.maximum(tb["rec10_12_16"], 0.05) * tb["inj_vet_surv"], 0.05)
     tb["decade"] = (tb["yr"] // 10 * 10).astype(int)
     tb["stratum"] = tb["ser"] + "_" + tb["decade"].astype(str)
+    tb["site"] = np.where(tb["hemi"] == "N", "OakRidge", np.where(tb["yr"] < 1927.5, "Arequipa", "Boyden"))
+    # Keep unpermuted copy ONLY for strictly shadow-blind metadata/geometry/sunlit-only diagnostics
+    tb_orig_blind_meta = tb.copy()
 
     # Tier A pairs table
     ta_man = pd.read_csv(TA_CSV)
@@ -463,6 +705,19 @@ def main():
     h2_north = fit_h2_parallax_contrast(tb.loc[mN, "n_vet10"], tb.loc[mN, "s_topo"], tb.loc[mN, "s_geo"], tb.loc[mN, "eff_offset"], tb.loc[mN, "stratum"])
     h2_ta10 = fit_h2_parallax_contrast(ta["n_vet10"], ta["s_topo"], ta["s_geo"], ta["eff_offset"], ta["ptype"])
 
+    # 4b. v1.2 Upgrade: Site-Separated H1 & H2 (Boyden -29.0 S vs. Arequipa -16.4 S vs. Oak Ridge +42.5 N)
+    site_sep = {}
+    for site_name in ("Boyden", "Arequipa", "OakRidge"):
+        ms = tb["site"] == site_name
+        n_s = int(ms.sum())
+        if n_s < 10:
+            continue
+        site_sep[site_name] = {
+            "n_plates": n_s,
+            "h1_10sigma": fit_nb_profile_kappa(tb.loc[ms, "n_vet10"], tb.loc[ms, "s_topo"], tb.loc[ms, "eff_offset"], tb.loc[ms, "stratum"]),
+            "h2_parallax": fit_h2_parallax_contrast(tb.loc[ms, "n_vet10"], tb.loc[ms, "s_topo"], tb.loc[ms, "s_geo"], tb.loc[ms, "eff_offset"], tb.loc[ms, "stratum"]),
+        }
+
     # 5. v1.1 Upgrade: Multi-Altitude Orbital Sweep (20,000..50,000 km)
     print("Computing multi-altitude orbital sweep (20k..50k km)...", flush=True)
     alt_sweep = {}
@@ -501,12 +756,21 @@ def main():
         "known_gaia_stars_control": fit_nb_profile_kappa(tb["n_m2"], tb["s_topo"], tb["area_deg2"], tb["stratum"], grid_ul=False),
     }
 
-    # 7. v1.1 Upgrade: Within-Plate Shadow-Edge Bisection vs. Empirical Injection Controls
+    # 7. v1.1/v1.2 Upgrade: Within-Plate Shadow-Edge Bisection + Sunlit-Only Artificial Shadow-Edge Placebo
     within_plate = within_plate_shadow_edge_test(df_tb_cands, df_injs, tb, permute=(not is_unblind), rng=rng)
+    within_plate_sunlit_placebo = within_plate_sunlit_placebo_test(df_tb_cands, df_injs, tb_orig_blind_meta, seed=args.seed + 101)
 
-    # 8. v1.1 Upgrade: POSS-I Depth & Reciprocity-Failure Mapping
-    mean_rate_deg2_hr = float(tb["n_vet10"].sum() / np.maximum(tb["eff_offset"] * (tb["exptime_min"] / 60.0), 1e-3).sum())
-    poss1_map = poss1_depth_mapping(h1_tb10["ul95_kappa"], mean_rate_deg2_hr, median_g50=16.5)
+    # 7b. v1.2 Upgrade: Strictly Shadow-Blind Metadata, Era (1949-1957), dec=-30 Boundary, Full-Plate Series & Parallax Examples
+    blind_meta_diag = blind_era_boundary_and_series_diagnostics(tb_orig_blind_meta)
+    geom_examples = parallax_geometry_examples(tb_orig_blind_meta)
+
+    # 8. v1.1/v1.2 Upgrade: POSS-I Depth, Explicit kappa = f_glint * eta_shadow & Optical Fluence Mapping
+    total_eff_deg2_hr = float(np.maximum(tb["eff_offset"] * (tb["exptime_min"] / 60.0), 1e-3).sum())
+    mean_rate_deg2_hr = float(tb["n_vet10"].sum() / total_eff_deg2_hr)
+    med_exp_min = round(float(tb["exptime_min"].median()), 1)
+    poss1_map = poss1_depth_mapping(
+        h1_tb10["ul95_kappa"], mean_rate_deg2_hr, total_eff_deg2_hr, median_g50=16.5, median_exptime_min=med_exp_min
+    )
 
     # 9. Complete 4-Category Pre-Registered Outcome Classifier (v1.1)
     h1_pass = (h1_tb10["p_one_sided"] < 0.01) and (h1_ta10["p_one_sided"] < 0.01)
@@ -540,9 +804,13 @@ def main():
         "h2_parallax_south_only": h2_south,
         "h2_parallax_north_only": h2_north,
         "h2_parallax_tier_a": h2_ta10,
+        "site_separated_h1_h2": site_sep,
+        "parallax_geometry_examples": geom_examples,
         "multi_altitude_sweep": alt_sweep,
         "within_plate_shadow_edge": within_plate,
+        "within_plate_sunlit_placebo": within_plate_sunlit_placebo,
         "negative_controls": neg_controls,
+        "blind_era_boundary_and_series": blind_meta_diag,
         "poss1_depth_and_reciprocity_map": poss1_map,
         "elapsed_sec": round(time.time() - t0, 2),
     }

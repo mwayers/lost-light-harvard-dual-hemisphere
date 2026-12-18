@@ -1,7 +1,7 @@
 {
   "mode": "dry-run-permuted",
   "blinding_warning": "PERMUTED_DUMMY_LABELS_NOT_REAL_UNBLINDING",
-  "created_utc": "2026-12-18T02:28:54Z",
+  "created_utc": "2026-12-18T14:07:27Z",
   "verdict": "CLEAN_NULL",
   "gates": {
     "h1_pass": false,
@@ -143,6 +143,148 @@
     "beta_geo_null": -0.00124,
     "nb2_r_disp": 0.4992
   },
+  "site_separated_h1_h2": {
+    "Boyden": {
+      "n_plates": 1663,
+      "h1_10sigma": {
+        "n_obs": 1663,
+        "sum_y": 251394,
+        "eff_shadow": 327.73,
+        "kappa_hat": 0.04954,
+        "se": 0.07355,
+        "z_stat": 0.674,
+        "p_one_sided": 0.2503,
+        "p_two_sided": 0.5006,
+        "ul95_kappa": 0.15946,
+        "nb2_r_disp": 0.7227,
+        "nb2_alpha": 1.3837,
+        "negative_kappa_flag": false
+      },
+      "h2_parallax": {
+        "n_obs": 1663,
+        "z_h2_contrast": 1.19,
+        "p_one_sided": 0.1171,
+        "p_two_sided": 0.2342,
+        "beta_topo_loglink": 0.11731,
+        "beta_geo_null": -0.02805,
+        "nb2_r_disp": 0.723
+      }
+    },
+    "Arequipa": {
+      "n_plates": 299,
+      "h1_10sigma": {
+        "n_obs": 299,
+        "sum_y": 270192,
+        "eff_shadow": 70.33,
+        "kappa_hat": -0.30974,
+        "se": 0.17502,
+        "z_stat": -1.77,
+        "p_one_sided": 0.9616,
+        "p_two_sided": 0.07678,
+        "ul95_kappa": 0.09277,
+        "nb2_r_disp": 0.8279,
+        "nb2_alpha": 1.2079,
+        "negative_kappa_flag": false
+      },
+      "h2_parallax": {
+        "n_obs": 299,
+        "z_h2_contrast": 0.434,
+        "p_one_sided": 0.332,
+        "p_two_sided": 0.664,
+        "beta_topo_loglink": 0.08926,
+        "beta_geo_null": -0.50508,
+        "nb2_r_disp": 0.8441
+      }
+    },
+    "OakRidge": {
+      "n_plates": 673,
+      "h1_10sigma": {
+        "n_obs": 673,
+        "sum_y": 116029,
+        "eff_shadow": 137.37,
+        "kappa_hat": -0.37479,
+        "se": 0.17604,
+        "z_stat": -2.129,
+        "p_one_sided": 0.9834,
+        "p_two_sided": 0.03326,
+        "ul95_kappa": 0.07886,
+        "nb2_r_disp": 0.4675,
+        "nb2_alpha": 2.1392,
+        "negative_kappa_flag": false
+      },
+      "h2_parallax": {
+        "n_obs": 673,
+        "z_h2_contrast": -3.093,
+        "p_one_sided": 0.999,
+        "p_two_sided": 0.001981,
+        "beta_topo_loglink": -0.54815,
+        "beta_geo_null": 0.14259,
+        "nb2_r_disp": 0.4703
+      }
+    }
+  },
+  "parallax_geometry_examples": {
+    "Boyden_South": {
+      "plate_id": "a14196",
+      "ser": "a",
+      "yr": 1929.65,
+      "expdate": "1929-08-26T22:36:28.8Z",
+      "site_lat_deg": -29.0389,
+      "ra_deg": 339.695,
+      "dec_deg": -2.057,
+      "s_topo_geo_manifest": 1.0,
+      "s_geo_manifest": 0.0,
+      "geo_parallax_ddec_deg": 3.24,
+      "geo_parallax_total_deg": 3.33,
+      "s_topo_by_altitude": {
+        "alt_20000km": 1.0,
+        "alt_25000km": 1.0,
+        "alt_30000km": 1.0,
+        "alt_35786km": 1.0,
+        "alt_50000km": 0.0
+      }
+    },
+    "Arequipa_South": {
+      "plate_id": "a08673",
+      "ser": "a",
+      "yr": 1908.35,
+      "expdate": "1908-05-07T05:48:28.8Z",
+      "site_lat_deg": -16.373,
+      "ra_deg": 213.361,
+      "dec_deg": -15.759,
+      "s_topo_geo_manifest": 1.0,
+      "s_geo_manifest": 0.0,
+      "geo_parallax_ddec_deg": 0.08,
+      "geo_parallax_total_deg": 2.75,
+      "s_topo_by_altitude": {
+        "alt_20000km": 1.0,
+        "alt_25000km": 1.0,
+        "alt_30000km": 1.0,
+        "alt_35786km": 1.0,
+        "alt_50000km": 0.1818
+      }
+    },
+    "OakRidge_North": {
+      "plate_id": "mc35322",
+      "ser": "mc",
+      "yr": 1947.21,
+      "expdate": "1947-03-19T06:26:33.2Z",
+      "site_lat_deg": 42.5053,
+      "ra_deg": 180.108,
+      "dec_deg": -12.267,
+      "s_topo_geo_manifest": 1.0,
+      "s_geo_manifest": 0.0,
+      "geo_parallax_ddec_deg": -6.4,
+      "geo_parallax_total_deg": 6.97,
+      "s_topo_by_altitude": {
+        "alt_20000km": 1.0,
+        "alt_25000km": 1.0,
+        "alt_30000km": 1.0,
+        "alt_35786km": 1.0,
+        "alt_50000km": 0.0
+      }
+    }
+  },
   "multi_altitude_sweep": {
     "alt_20000km": {
       "h1": {
@@ -280,6 +422,19 @@
     "z_within_plate_deficit": 0.161,
     "p_one_sided": 0.4361
   },
+  "within_plate_sunlit_placebo": {
+    "strictly_shadow_blind_real_sunlit_plates": true,
+    "n_sunlit_placebo_plates_used": 459,
+    "total_placebo_cands": 138556,
+    "total_placebo_inj_controls": 22101,
+    "obs_artificial_shadow_sum": 69609.86,
+    "exp_from_inj_controls": 69731.85,
+    "obs_over_exp_ratio": 0.9983,
+    "apparent_deficit_bias": 0.0017,
+    "se_apparent_deficit": 0.0118,
+    "z_sunlit_placebo": 0.148,
+    "p_two_sided": 0.8822
+  },
   "negative_controls": {
     "inverted_hemisphere_placebo": {
       "n_obs": 2635,
@@ -324,31 +479,126 @@
       "negative_kappa_flag": false
     }
   },
-  "poss1_depth_and_reciprocity_map": [
-    {
-      "reciprocity_bracket_mag": 0.0,
-      "harvard_10sigma_G50": 16.5,
-      "equivalent_steady_mag": 16.5,
-      "ul95_glints_per_deg2_hr": 5.4026
+  "blind_era_boundary_and_series": {
+    "era_1949_1957": {
+      "n_ok_total_1949_1957": 132,
+      "n_ok_shadow_manifest": 46,
+      "n_ok_sunlit_manifest": 86,
+      "shadow_exptime_min_median": 45.0,
+      "shadow_exptime_min_iqr": [
+        45.0,
+        60.0
+      ],
+      "shadow_total_exp_hours": 44.25,
+      "shadow_effective_deg2_hr": 114.88,
+      "shadow_median_G0": 14.564,
+      "shadow_median_rec10_12_16": 0.7438,
+      "sunlit_median_G0": 14.428,
+      "sunlit_median_rec10_12_16": 0.7375
     },
-    {
-      "reciprocity_bracket_mag": 0.5,
-      "harvard_10sigma_G50": 16.5,
-      "equivalent_steady_mag": 17.0,
-      "ul95_glints_per_deg2_hr": 5.4026
+    "dec_minus30_catalog_boundary": {
+      "ps1_north_of_minus30": {
+        "n_plates": 2573,
+        "median_area_deg2": 4.0,
+        "median_G0": 13.791,
+        "median_rec10_12_16": 0.6375,
+        "median_inj_vet_surv": 1.0
+      },
+      "skymapper_south_of_minus30": {
+        "n_plates": 62,
+        "median_area_deg2": 3.999,
+        "median_G0": 13.911,
+        "median_rec10_12_16": 0.3469,
+        "median_inj_vet_surv": 1.0
+      },
+      "within_3deg_of_minus30_boundary": {
+        "n_plates": 71,
+        "frac_of_tier_b": 0.0269
+      }
     },
-    {
-      "reciprocity_bracket_mag": 1.0,
-      "harvard_10sigma_G50": 16.5,
-      "equivalent_steady_mag": 17.5,
-      "ul95_glints_per_deg2_hr": 5.4026
-    },
-    {
-      "reciprocity_bracket_mag": 2.0,
-      "harvard_10sigma_G50": 16.5,
-      "equivalent_steady_mag": 18.5,
-      "ul95_glints_per_deg2_hr": 5.4026
+    "full_plate_unsplit_by_series": {
+      "a": {
+        "n_plates": 471,
+        "z10_median": 513.0,
+        "z10_mean": 810.2,
+        "z10_p90": 1672.0,
+        "z10_max": 15125,
+        "z15_median": 220.0,
+        "z15_mean": 378.5,
+        "empirical_nb2_r_mom": 0.6026,
+        "median_area_deg2": 4.0,
+        "median_G0": 14.127
+      },
+      "mc": {
+        "n_plates": 673,
+        "z10_median": 50.0,
+        "z10_mean": 172.4,
+        "z10_p90": 380.8,
+        "z10_max": 4757,
+        "z15_median": 21.0,
+        "z15_mean": 88.6,
+        "empirical_nb2_r_mom": 0.1699,
+        "median_area_deg2": 4.0,
+        "median_G0": 13.856
+      },
+      "mf": {
+        "n_plates": 1491,
+        "z10_median": 65.0,
+        "z10_mean": 93.9,
+        "z10_p90": 186.0,
+        "z10_max": 2140,
+        "z15_median": 36.0,
+        "z15_mean": 56.6,
+        "empirical_nb2_r_mom": 0.5202,
+        "median_area_deg2": 4.0,
+        "median_G0": 13.754
+      }
     }
-  ],
-  "elapsed_sec": 17.65
+  },
+  "poss1_depth_and_reciprocity_map": {
+    "parameterization": "kappa = f_glint * eta_shadow (eta_shadow=1.0 for complete umbral extinction; partial suppression scales f_glint_UL95 = kappa_UL95 / eta_shadow)",
+    "ul95_kappa_shadow_modulated": 0.04917,
+    "mean_vetted_rate_per_deg2_hr": 109.875,
+    "total_effective_deg2_hr": 5803.1,
+    "median_exposure_min": 45.0,
+    "reciprocity_brackets": [
+      {
+        "reciprocity_bracket_mag": 0.0,
+        "harvard_10sigma_G50": 16.5,
+        "equivalent_steady_mag": 16.5,
+        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "min_flash_fluence_J_m2": 6.85e-12,
+        "min_flash_fluence_erg_cm2": 6.85e-09,
+        "equiv_1s_flash_G_mag": 7.92
+      },
+      {
+        "reciprocity_bracket_mag": 0.5,
+        "harvard_10sigma_G50": 16.5,
+        "equivalent_steady_mag": 17.0,
+        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "min_flash_fluence_J_m2": 4.322e-12,
+        "min_flash_fluence_erg_cm2": 4.322e-09,
+        "equiv_1s_flash_G_mag": 8.42
+      },
+      {
+        "reciprocity_bracket_mag": 1.0,
+        "harvard_10sigma_G50": 16.5,
+        "equivalent_steady_mag": 17.5,
+        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "min_flash_fluence_J_m2": 2.727e-12,
+        "min_flash_fluence_erg_cm2": 2.727e-09,
+        "equiv_1s_flash_G_mag": 8.92
+      },
+      {
+        "reciprocity_bracket_mag": 2.0,
+        "harvard_10sigma_G50": 16.5,
+        "equivalent_steady_mag": 18.5,
+        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "min_flash_fluence_J_m2": 1.086e-12,
+        "min_flash_fluence_erg_cm2": 1.086e-09,
+        "equiv_1s_flash_G_mag": 9.92
+      }
+    ]
+  },
+  "elapsed_sec": 14.37
 }
