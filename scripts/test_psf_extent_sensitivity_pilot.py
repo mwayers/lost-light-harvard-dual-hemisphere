@@ -56,14 +56,21 @@ def load_pilot_gaia(csv_path: Path):
     return dict(ra=ra, dec=dec, g=g, tree=tree, tree_b9=tree_b9)
 
 
-def rescale_and_shift_stamp(stamp: np.ndarray, scale: float, dx: float, dy: float) -> np.ndarray:
-    """Scale donor PSF radially by `scale` and shift center by `(dx, dy)` px,
-    preserving EXACT constant aperture flux inside r <= AP_RADIUS."""
+def rescale_and_shift_stamp(stamp: np.ndarray, scale_x: float, scale_y: float, dx: float, dy: float, pa_deg: float = 0.0) -> np.ndarray:
+    """Scale donor PSF by `(scale_x, scale_y)` (supporting both isotropic extent and elliptical elongation
+    at position angle `pa_deg`) and shift center by `(dx, dy)` px, preserving EXACT constant aperture flux
+    inside r <= AP_RADIUS."""
     PH = stamp.shape[0] // 2
     yy, xx = np.mgrid[-PH:PH + 1, -PH:PH + 1].astype(np.float64)
-    # Map output coords (xx, yy) back to input coords: (xx - dx)/scale + PH, (yy - dy)/scale + PH
-    coords_y = (yy - dy) / scale + PH
-    coords_x = (xx - dx) / scale + PH
+    th = math.radians(pa_deg)
+    ct, st = math.cos(th), math.sin(th)
+    rx = (xx - dx) * ct + (yy - dy) * st
+    ry = -(xx - dx) * st + (yy - dy) * ct
+    sx = rx / scale_x
+    sy = ry / scale_y
+    # Rotate back to stamp coordinates
+    coords_x = sx * ct - sy * st + PH
+    coords_y = sx * st + sy * ct + PH
     out = ndimage.map_coordinates(stamp.astype(np.float64), [coords_y, coords_x], order=3, mode="constant", cval=0.0)
     rr = np.hypot(xx - dx, yy - dy)
     taper = np.ones_like(rr)
@@ -123,18 +130,23 @@ def run_plate_grid(plate_id: str, fits_path: Path, gaia_path: Path):
 
     results = {}
     configs = [
-        ("ext_0.70_d0.00", 0.70, 0.00, 0.00),
-        ("ext_0.85_d0.00", 0.85, 0.00, 0.00),
-        ("ext_1.00_d0.00", 1.00, 0.00, 0.00),
-        ("ext_1.20_d0.00", 1.20, 0.00, 0.00),
-        ("ext_1.40_d0.00", 1.40, 0.00, 0.00),
-        ("ext_1.00_d0.25", 1.00, 0.25, 0.25),
-        ("ext_1.00_d0.50", 1.00, 0.50, 0.50),
+        ("ext_0.70_d0.00", 0.70, 0.70, 0.00, 0.00, 0.0),
+        ("ext_0.85_d0.00", 0.85, 0.85, 0.00, 0.00, 0.0),
+        ("ext_1.00_d0.00", 1.00, 1.00, 0.00, 0.00, 0.0),
+        ("ext_1.20_d0.00", 1.20, 1.20, 0.00, 0.00, 0.0),
+        ("ext_1.40_d0.00", 1.40, 1.40, 0.00, 0.00, 0.0),
+        ("ext_1.00_d0.25", 1.00, 1.00, 0.25, 0.25, 0.0),
+        ("ext_1.00_d0.50", 1.00, 1.00, 0.50, 0.50, 0.0),
+        ("elong_q0.80_pa00", 1.12, 0.89, 0.00, 0.00, 0.0),
+        ("elong_q0.65_pa00", 1.24, 0.81, 0.00, 0.00, 0.0),
+        ("elong_q0.50_pa00", 1.41, 0.71, 0.00, 0.00, 0.0),
+        ("elong_q0.65_pa45", 1.24, 0.81, 0.00, 0.00, 45.0),
+        ("elong_q0.50_pa45", 1.41, 0.71, 0.00, 0.00, 45.0),
     ]
     logA, G0 = cal["logA"], cal["G0"]
-    for cname, sc, dx, dy in configs:
+    for cname, sx, sy, dx, dy, pa in configs:
         arr_inj = arr.copy()
-        mod_bank = {bn: rescale_and_shift_stamp(cal["bank"][bn], sc, dx, dy) for bn in cal["bank"]}
+        mod_bank = {bn: rescale_and_shift_stamp(cal["bank"][bn], sx, sy, dx, dy, pa) for bn in cal["bank"]}
         for x, y, gv in zip(ix_arr, iy_arr, ig_arr):
             bn = "bright" if gv < 14.5 else "mid"
             ap_target = 10.0 ** (logA - math.log10(1.0 + 10.0 ** max(-20.0, min(20.0, 0.4 * (gv - G0)))))
@@ -168,7 +180,7 @@ def run_plate_grid(plate_id: str, fits_path: Path, gaia_path: Path):
                 if zval >= 10.0:
                     rec10 += 1
         results[cname] = {
-            "scale_fwhm": sc, "dx_px": dx, "dy_px": dy, "n_injected": int(len(ix_arr)),
+            "scale_x": sx, "scale_y": sy, "pa_deg": pa, "dx_px": dx, "dy_px": dy, "n_injected": int(len(ix_arr)),
             "rec10_frac": round(rec10 / max(len(ix_arr), 1), 4),
             "rec7_frac": round(rec7 / max(len(ix_arr), 1), 4),
             "z10_morph_rejected": int(rec10_morph_fail),

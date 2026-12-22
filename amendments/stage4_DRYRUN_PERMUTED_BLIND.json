@@ -1,8 +1,22 @@
 {
   "mode": "dry-run-permuted",
   "blinding_warning": "PERMUTED_DUMMY_LABELS_NOT_REAL_UNBLINDING",
-  "created_utc": "2026-12-18T14:07:27Z",
+  "created_utc": "2026-12-22T01:32:23Z",
   "verdict": "CLEAN_NULL",
+  "primary_vs_secondary_hierarchy": {
+    "primary_confirmatory_test": "Tier B 10sigma GEO (42,164 km) H1 shadow suppression + H2 opposite-sign dual-hemisphere parallax contrast (evaluated with empirical permutation-calibrated p-values)",
+    "secondary_and_sensitivity_tests": [
+      "Tier B 15sigma",
+      "Tier A same-night pairs (10sigma/15sigma)",
+      "Site-separated H1/H2 (Boyden/Arequipa/OakRidge)",
+      "Multi-altitude sweep (20k-50k km)",
+      "Within-plate shadow-edge bisection",
+      "Near-shadow 165-175 deg opposition sunlit annulus",
+      "Strict PSF-consistent subsample (0.75<=fwhm_rel<=1.35, ratio>=0.65)",
+      "1949-1957 POSS-I overlap era subsample"
+    ],
+    "emulsion_color_term_note": "Harvard a/mf/mc blue-sensitive glass emulsions (lambda_eff ~ 420-450 nm, close to Johnson B / Gaia G_BP) are calibrated per plate onto Gaia G via isolated Gaia field stars (median H&D MAD = 0.055 dex). Because a solar-spectrum specular glint (G_BP - G = +0.33 mag) closely matches median field-star color (G_BP - G ~ 0.35-0.45 mag), the differential color offset is <= 0.15 mag, well within the 0.5-2.0 mag reciprocity bracket."
+  },
   "gates": {
     "h1_pass": false,
     "h2_pass": false,
@@ -49,6 +63,18 @@
         "sunlit_mean": 0.5912,
         "cohens_d": 0.03
       }
+    },
+    "gegenschein_sky_elongation_metrics": {
+      "noise_smooth": {
+        "shadow_mean": 110.8695,
+        "sunlit_mean": 110.473,
+        "cohens_d": 0.009
+      },
+      "elong_deg": {
+        "shadow_mean": 154.9671,
+        "sunlit_mean": 155.854,
+        "cohens_d": -0.042
+      }
     }
   },
   "h1_tier_b_10sigma": {
@@ -56,11 +82,13 @@
     "sum_y": 637615,
     "eff_shadow": 535.43,
     "kappa_hat": -0.08794,
-    "se": 0.06647,
+    "se": 0.06594,
     "z_stat": -1.323,
     "p_one_sided": 0.9071,
     "p_two_sided": 0.1858,
-    "ul95_kappa": 0.04917,
+    "ul95_kappa": 0.10846,
+    "ul95_kappa_unconstrained_profile": 0.02051,
+    "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
     "nb2_r_disp": 0.6342,
     "nb2_alpha": 1.5769,
     "negative_kappa_flag": false
@@ -70,11 +98,13 @@
     "sum_y": 322283,
     "eff_shadow": 535.43,
     "kappa_hat": -0.12223,
-    "se": 0.07032,
+    "se": 0.07066,
     "z_stat": -1.738,
     "p_one_sided": 0.9589,
     "p_two_sided": 0.08218,
-    "ul95_kappa": 0.04268,
+    "ul95_kappa": 0.11623,
+    "ul95_kappa_unconstrained_profile": 0.0,
+    "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
     "nb2_r_disp": 0.5974,
     "nb2_alpha": 1.674,
     "negative_kappa_flag": false
@@ -84,11 +114,13 @@
     "sum_y": 66302,
     "eff_shadow": 86.95,
     "kappa_hat": 0.08316,
-    "se": 0.17006,
+    "se": 0.13793,
     "z_stat": 0.489,
     "p_one_sided": 0.3124,
     "p_two_sided": 0.6248,
     "ul95_kappa": 0.31003,
+    "ul95_kappa_unconstrained_profile": 0.31003,
+    "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
     "nb2_r_disp": 0.4991,
     "nb2_alpha": 2.0038,
     "negative_kappa_flag": false
@@ -98,11 +130,13 @@
     "sum_y": 27270,
     "eff_shadow": 86.95,
     "kappa_hat": 0.11329,
-    "se": 0.17611,
+    "se": 0.13909,
     "z_stat": 0.643,
     "p_one_sided": 0.26,
     "p_two_sided": 0.52,
     "ul95_kappa": 0.34208,
+    "ul95_kappa_unconstrained_profile": 0.34208,
+    "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
     "nb2_r_disp": 0.4432,
     "nb2_alpha": 2.2561,
     "negative_kappa_flag": false
@@ -151,11 +185,13 @@
         "sum_y": 251394,
         "eff_shadow": 327.73,
         "kappa_hat": 0.04954,
-        "se": 0.07355,
+        "se": 0.06683,
         "z_stat": 0.674,
         "p_one_sided": 0.2503,
         "p_two_sided": 0.5006,
         "ul95_kappa": 0.15946,
+        "ul95_kappa_unconstrained_profile": 0.15946,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.7227,
         "nb2_alpha": 1.3837,
         "negative_kappa_flag": false
@@ -177,11 +213,13 @@
         "sum_y": 270192,
         "eff_shadow": 70.33,
         "kappa_hat": -0.30974,
-        "se": 0.17502,
+        "se": 0.17726,
         "z_stat": -1.77,
         "p_one_sided": 0.9616,
         "p_two_sided": 0.07678,
-        "ul95_kappa": 0.09277,
+        "ul95_kappa": 0.29156,
+        "ul95_kappa_unconstrained_profile": 0.0,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.8279,
         "nb2_alpha": 1.2079,
         "negative_kappa_flag": false
@@ -203,11 +241,13 @@
         "sum_y": 116029,
         "eff_shadow": 137.37,
         "kappa_hat": -0.37479,
-        "se": 0.17604,
+        "se": 0.18326,
         "z_stat": -2.129,
         "p_one_sided": 0.9834,
         "p_two_sided": 0.03326,
-        "ul95_kappa": 0.07886,
+        "ul95_kappa": 0.30144,
+        "ul95_kappa_unconstrained_profile": 0.0,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.4675,
         "nb2_alpha": 2.1392,
         "negative_kappa_flag": false
@@ -222,6 +262,159 @@
         "nb2_r_disp": 0.4703
       }
     }
+  },
+  "lograte_hc1_night_perm_calibrated": {
+    "pooled_tier_b_10sigma": {
+      "n_obs": 2635,
+      "n_night_clustered_perms": 1000,
+      "h1_kappa_hat": 0.03437,
+      "h1_beta_lograte": 0.03498,
+      "h1_se_hc1": 0.05778,
+      "h1_z_hc1": 0.605,
+      "h1_p_perm_one_sided": 0.2587,
+      "h1_ul95_kappa_physical_boundary": 0.12191,
+      "h1_perm_null_sd_z": 0.999,
+      "h2_beta_topo_lograte": 0.00813,
+      "h2_se_hc1": 0.08025,
+      "h2_z_hc1": 0.101,
+      "h2_p_perm_one_sided": 0.4575,
+      "h2_perm_null_sd_z": 1.003
+    },
+    "south_only_10sigma": {
+      "n_obs": 1962,
+      "n_night_clustered_perms": 1000,
+      "h1_kappa_hat": 0.07554,
+      "h1_beta_lograte": 0.07854,
+      "h1_se_hc1": 0.06195,
+      "h1_z_hc1": 1.268,
+      "h1_p_perm_one_sided": 0.1069,
+      "h1_ul95_kappa_physical_boundary": 0.16509,
+      "h1_perm_null_sd_z": 0.997,
+      "h2_beta_topo_lograte": 0.06504,
+      "h2_se_hc1": 0.08629,
+      "h2_z_hc1": 0.754,
+      "h2_p_perm_one_sided": 0.2238,
+      "h2_perm_null_sd_z": 0.996
+    },
+    "north_only_10sigma": {
+      "n_obs": 673,
+      "n_night_clustered_perms": 1000,
+      "h1_kappa_hat": -0.09843,
+      "h1_beta_lograte": -0.09388,
+      "h1_se_hc1": 0.13653,
+      "h1_z_hc1": -0.688,
+      "h1_p_perm_one_sided": 0.7632,
+      "h1_ul95_kappa_physical_boundary": 0.20114,
+      "h1_perm_null_sd_z": 1.032,
+      "h2_beta_topo_lograte": -0.14807,
+      "h2_se_hc1": 0.18316,
+      "h2_z_hc1": -0.808,
+      "h2_p_perm_one_sided": 0.7872,
+      "h2_perm_null_sd_z": 1.051
+    }
+  },
+  "near_shadow_165_175_annulus": {
+    "criterion": "shadow (s_topo>=0.05) vs. near-opposition sunlit annulus (165<=elong<=175 deg, s_edge_max==0)",
+    "n_annulus_sunlit_plates": 686,
+    "n_total_plates": 1279,
+    "h1_10sigma": {
+      "n_obs": 1279,
+      "sum_y": 347760,
+      "eff_shadow": 535.06,
+      "kappa_hat": 0.03591,
+      "se": 0.07055,
+      "z_stat": 0.469,
+      "p_one_sided": 0.3197,
+      "p_two_sided": 0.6393,
+      "ul95_kappa": 0.15196,
+      "ul95_kappa_unconstrained_profile": 0.15196,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
+      "nb2_r_disp": 0.617,
+      "nb2_alpha": 1.6207,
+      "negative_kappa_flag": false
+    },
+    "h2_parallax": {
+      "n_obs": 1279,
+      "z_h2_contrast": 0.275,
+      "p_one_sided": 0.3918,
+      "p_two_sided": 0.7836,
+      "beta_topo_loglink": 0.02861,
+      "beta_geo_null": 0.0325,
+      "nb2_r_disp": 0.617
+    }
+  },
+  "strict_psf_consistent_secondary": {
+    "h1_tier_b_10sigma": {
+      "n_obs": 2635,
+      "sum_y": 298359,
+      "eff_shadow": 535.43,
+      "kappa_hat": -0.12805,
+      "se": 0.08065,
+      "z_stat": -1.597,
+      "p_one_sided": 0.9448,
+      "p_two_sided": 0.1103,
+      "ul95_kappa": 0.13265,
+      "ul95_kappa_unconstrained_profile": 0.0046,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
+      "nb2_r_disp": 0.4705,
+      "nb2_alpha": 2.1255,
+      "negative_kappa_flag": false
+    },
+    "h2_parallax_pooled": {
+      "n_obs": 2635,
+      "z_h2_contrast": 0.137,
+      "p_one_sided": 0.4456,
+      "p_two_sided": 0.8912,
+      "beta_topo_loglink": 0.01304,
+      "beta_geo_null": -0.20977,
+      "nb2_r_disp": 0.4711
+    }
+  },
+  "era_1949_1957_secondary": {
+    "hypothesis_scope": "Pooled 1893-1957 test evaluates a time-stationary orbital population across six decades; this secondary 1949-1957 subsample directly tests the POSS-I overlap decade.",
+    "h1_10sigma": {
+      "n_obs": 132,
+      "sum_y": 16083,
+      "eff_shadow": 28.31,
+      "kappa_hat": 0.39829,
+      "se": 0.12382,
+      "z_stat": 1.874,
+      "p_one_sided": 0.03045,
+      "p_two_sided": 0.0609,
+      "ul95_kappa": 0.60195,
+      "ul95_kappa_unconstrained_profile": 0.60195,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
+      "nb2_r_disp": 0.7825,
+      "nb2_alpha": 1.2779,
+      "negative_kappa_flag": false
+    }
+  },
+  "candidate_population_blind_summary": {
+    "n_vetted_10sigma_total": 678089,
+    "n_vetted_15sigma_total": 343792,
+    "n_strict_psf_subsample": 317640,
+    "strict_psf_frac": 0.4684,
+    "strict_psf_cut": "0.75 <= fwhm_rel <= 1.35 and axis_ratio >= 0.65",
+    "quantiles_z_p10_p50_p90": [
+      10.64,
+      15.12,
+      33.64
+    ],
+    "quantiles_g_est_p10_p50_p90": [
+      12.22,
+      14.81,
+      16.48
+    ],
+    "quantiles_fwhm_rel_p10_p50_p90": [
+      0.669,
+      0.933,
+      1.329
+    ],
+    "quantiles_axis_ratio_p10_p50_p90": [
+      0.458,
+      0.763,
+      0.924
+    ]
   },
   "parallax_geometry_examples": {
     "Boyden_South": {
@@ -297,6 +490,8 @@
         "p_one_sided": 0.9541,
         "p_two_sided": 0.09177,
         "ul95_kappa": 0.95,
+        "ul95_kappa_unconstrained_profile": 0.95,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.6343,
         "nb2_alpha": 1.5764,
         "negative_kappa_flag": false
@@ -322,6 +517,8 @@
         "p_one_sided": 0.832,
         "p_two_sided": 0.3361,
         "ul95_kappa": 0.95,
+        "ul95_kappa_unconstrained_profile": 0.95,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.634,
         "nb2_alpha": 1.5773,
         "negative_kappa_flag": false
@@ -347,6 +544,8 @@
         "p_one_sided": 0.2342,
         "p_two_sided": 0.4685,
         "ul95_kappa": 0.95,
+        "ul95_kappa_unconstrained_profile": 0.95,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.6339,
         "nb2_alpha": 1.5774,
         "negative_kappa_flag": false
@@ -372,6 +571,8 @@
         "p_one_sided": 0.2942,
         "p_two_sided": 0.5885,
         "ul95_kappa": 0.95,
+        "ul95_kappa_unconstrained_profile": 0.95,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.6339,
         "nb2_alpha": 1.5776,
         "negative_kappa_flag": false
@@ -397,6 +598,8 @@
         "p_one_sided": 0.0684,
         "p_two_sided": 0.1368,
         "ul95_kappa": 0.95,
+        "ul95_kappa_unconstrained_profile": 0.95,
+        "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
         "nb2_r_disp": 0.6342,
         "nb2_alpha": 1.5767,
         "negative_kappa_flag": false
@@ -446,6 +649,8 @@
       "p_one_sided": 0.2258,
       "p_two_sided": 0.4516,
       "ul95_kappa": 0.95,
+      "ul95_kappa_unconstrained_profile": 0.95,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
       "nb2_r_disp": 0.6339,
       "nb2_alpha": 1.5774,
       "negative_kappa_flag": false
@@ -460,6 +665,8 @@
       "p_one_sided": 0.8688,
       "p_two_sided": 0.2624,
       "ul95_kappa": 0.95,
+      "ul95_kappa_unconstrained_profile": 0.95,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
       "nb2_r_disp": 0.634,
       "nb2_alpha": 1.5772,
       "negative_kappa_flag": false
@@ -474,6 +681,8 @@
       "p_one_sided": 0.6239,
       "p_two_sided": 0.7522,
       "ul95_kappa": 0.95,
+      "ul95_kappa_unconstrained_profile": 0.95,
+      "ul_method": "NB2_profile_LR_truncated_at_zero_physical_boundary",
       "nb2_r_disp": 1.5659,
       "nb2_alpha": 0.6386,
       "negative_kappa_flag": false
@@ -557,7 +766,7 @@
   },
   "poss1_depth_and_reciprocity_map": {
     "parameterization": "kappa = f_glint * eta_shadow (eta_shadow=1.0 for complete umbral extinction; partial suppression scales f_glint_UL95 = kappa_UL95 / eta_shadow)",
-    "ul95_kappa_shadow_modulated": 0.04917,
+    "ul95_kappa_shadow_modulated": 0.10846,
     "mean_vetted_rate_per_deg2_hr": 109.875,
     "total_effective_deg2_hr": 5803.1,
     "median_exposure_min": 45.0,
@@ -566,7 +775,7 @@
         "reciprocity_bracket_mag": 0.0,
         "harvard_10sigma_G50": 16.5,
         "equivalent_steady_mag": 16.5,
-        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "ul95_glints_per_deg2_hr_eta1": 11.917,
         "min_flash_fluence_J_m2": 6.85e-12,
         "min_flash_fluence_erg_cm2": 6.85e-09,
         "equiv_1s_flash_G_mag": 7.92
@@ -575,7 +784,7 @@
         "reciprocity_bracket_mag": 0.5,
         "harvard_10sigma_G50": 16.5,
         "equivalent_steady_mag": 17.0,
-        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "ul95_glints_per_deg2_hr_eta1": 11.917,
         "min_flash_fluence_J_m2": 4.322e-12,
         "min_flash_fluence_erg_cm2": 4.322e-09,
         "equiv_1s_flash_G_mag": 8.42
@@ -584,7 +793,7 @@
         "reciprocity_bracket_mag": 1.0,
         "harvard_10sigma_G50": 16.5,
         "equivalent_steady_mag": 17.5,
-        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "ul95_glints_per_deg2_hr_eta1": 11.917,
         "min_flash_fluence_J_m2": 2.727e-12,
         "min_flash_fluence_erg_cm2": 2.727e-09,
         "equiv_1s_flash_G_mag": 8.92
@@ -593,12 +802,12 @@
         "reciprocity_bracket_mag": 2.0,
         "harvard_10sigma_G50": 16.5,
         "equivalent_steady_mag": 18.5,
-        "ul95_glints_per_deg2_hr_eta1": 5.4026,
+        "ul95_glints_per_deg2_hr_eta1": 11.917,
         "min_flash_fluence_J_m2": 1.086e-12,
         "min_flash_fluence_erg_cm2": 1.086e-09,
         "equiv_1s_flash_G_mag": 9.92
       }
     ]
   },
-  "elapsed_sec": 14.37
+  "elapsed_sec": 16.66
 }
